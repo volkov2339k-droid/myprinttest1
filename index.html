@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>myprint.uz — Акция месяца</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E8262A;
+    --red-dark:#C61E22;
+    --ink:#141414;
+    --paper:#ffffff;
+    --panel:#f2f2f2;
+    --gray:#a6a6a6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{min-height:100%;}
+  body{
+    font-family:'Montserrat',sans-serif;
+    background:#ffffff;
+    display:flex;
+    justify-content:center;
+    color:var(--ink);
+  }
+
+  .page{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    background:var(--paper);
+    overflow:visible;
+  }
+
+  /* ===== Header ===== */
+  .header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:28px 24px 6px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+  }
+  .logo-img{
+    height:34px;
+    width:auto;
+    display:block;
+  }
+  .lang-badge{
+    background:var(--red);
+    color:#fff;
+    font-weight:900;
+    font-size:14px;
+    padding:8px 16px;
+    border-radius:8px;
+    letter-spacing:.5px;
+    cursor:pointer;
+    user-select:none;
+    transition:.15s;
+  }
+  .lang-badge:hover{
+    background:var(--red-dark);
+  }
+  .lang-badge:focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:2px;
+  }
+
+  /* ===== Hero badge ===== */
+  .hero-badge{
+    margin:20px 24px 16px;
+    background:var(--red);
+    color:#fff;
+    text-align:center;
+    padding:16px 10px;
+    border-radius:14px;
+    font-size:26px;
+    font-weight:900;
+    letter-spacing:0.2px;
+    line-height:1.15;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  .subhead{
+    text-align:center;
+    padding:0 20px;
+    font-size:21px;
+    font-weight:900;
+    text-transform:uppercase;
+    line-height:1.25;
+  }
+
+  .gift-badge{
+    margin:14px auto 22px;
+    width:fit-content;
+    background:var(--red);
+    color:#fff;
+    font-weight:900;
+    font-size:17px;
+    padding:10px 22px;
+    border-radius:9px;
+    text-transform:uppercase;
+    letter-spacing:.3px;
+  }
+
+  .prompt-text{
+    text-align:center;
+    padding:0 24px;
+    font-size:14px;
+    font-weight:400;
+    font-family:'Montserrat',sans-serif;
+    color:#333;
+    margin-bottom:14px;
+  }
+
+  /* ===== Quiz card ===== */
+  .quiz-wrap{
+    margin:0 24px 30px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.08);
+  }
+  .quiz-head{
+    background:var(--red);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    font-family:'Montserrat',sans-serif;
+  }
+  .quiz-head .q-text{
+    font-size:14.5px;
+    font-weight:700;
+    padding-right:10px;
+  }
+  .quiz-head .q-count{
+    font-size:14px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .quiz-body{
+    background:var(--panel);
+    padding:16px;
+    font-family:'Montserrat',sans-serif;
+  }
+  .quiz-body input, .quiz-body select{
+    width:100%;
+    border:none;
+    background:transparent;
+    outline:none;
+    font-size:15px;
+    font-family:'Montserrat',sans-serif;
+    color:var(--ink);
+    padding:6px 2px;
+  }
+  .quiz-body input::placeholder{
+    color:var(--gray);
+    letter-spacing:1px;
+  }
+  .choice-row{
+    display:flex;
+    gap:10px;
+  }
+  .choice-btn{
+    flex:1;
+    padding:10px 8px;
+    border-radius:8px;
+    border:2px solid #dcdcdc;
+    background:#fff;
+    font-family:'Montserrat',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+    cursor:pointer;
+    transition:.15s;
+    text-align:center;
+  }
+  .choice-btn:hover{border-color:var(--red);}
+  .choice-btn.active{
+    border-color:var(--red);
+    background:var(--red);
+    color:#fff;
+  }
+  .quiz-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:14px;
+    gap:10px;
+  }
+  .err-msg{
+    font-size:12px;
+    color:var(--red);
+    font-family:'Montserrat',sans-serif;
+    min-height:14px;
+    flex:1;
+  }
+  .btn{
+    border:none;
+    border-radius:8px;
+    padding:10px 20px;
+    font-weight:900;
+    font-family:'Montserrat',sans-serif;
+    font-size:14px;
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:.3px;
+    transition:.15s;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:#fff;
+  }
+  .btn-primary:hover{background:var(--red);}
+  .btn-back{
+    background:transparent;
+    color:#666;
+    padding:10px 8px;
+  }
+  .btn-back:hover{color:var(--ink);}
+
+  /* success state */
+  .success{
+    text-align:center;
+    padding:10px 4px 4px;
+    font-family:'Montserrat',sans-serif;
+  }
+  .success .check{
+    width:46px;height:46px;
+    border-radius:50%;
+    background:var(--red);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 12px;
+    font-size:24px;
+    font-weight:900;
+  }
+  .success .check.err{
+    background:var(--ink);
+  }
+  .success .spinner{
+    width:36px;height:36px;
+    border:4px solid #e2e2e2;
+    border-top-color:var(--red);
+    border-radius:50%;
+    margin:0 auto 14px;
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{
+    to{ transform:rotate(360deg); }
+  }
+  .success h3{
+    font-size:16px;
+    margin-bottom:6px;
+  }
+  .success p{
+    font-size:13px;
+    color:#555;
+  }
+
+  /* ===== Product showcase ===== */
+  .showcase{
+    position:relative;
+    padding:0;
+    height:330px;
+    overflow:hidden;
+  }
+  .dots-top{
+    position:absolute;
+    top:2px;
+    right:26px;
+    width:28px;
+    opacity:.95;
+    z-index:4;
+  }
+  .dots-bottom{
+    position:absolute;
+    bottom:14px;
+    left:20px;
+    width:36px;
+    opacity:.95;
+    z-index:4;
+  }
+  .lines-bg{
+    position:absolute;
+    left:-60px;
+    top:-30px;
+    width:400px;
+    opacity:.5;
+    pointer-events:none;
+    z-index:1;
+  }
+  .tshirt-wrap{
+    position:absolute;
+    left:-30px;
+    top:6px;
+    width:250px;
+    height:250px;
+    z-index:2;
+    animation:floatTshirt 5.5s ease-in-out infinite;
+  }
+  .tshirt-wrap .circle{
+    position:absolute;
+    width:200px;
+    height:200px;
+    left:10px;
+    top:70px;
+    background:var(--red);
+    border-radius:50%;
+  }
+  .tshirt-wrap img{
+    position:relative;
+    width:100%;
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.15));
+  }
+  .cap-wrap{
+    position:absolute;
+    right:-30px;
+    top:130px;
+    width:230px;
+    height:230px;
+    z-index:3;
+    animation:floatCap 5.5s ease-in-out infinite;
+    animation-delay:0.4s;
+  }
+  .cap-wrap .circle{
+    position:absolute;
+    width:190px;
+    height:190px;
+    right:10px;
+    top:30px;
+    background:var(--red);
+    border-radius:50%;
+  }
+  .cap-wrap img{
+    position:relative;
+    width:100%;
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.15));
+  }
+
+  /* ===== Footer ===== */
+  .footer{
+    position:relative;
+    text-align:center;
+    padding:10px 24px 30px;
+    font-family:'Montserrat',sans-serif;
+  }
+  .footer .lbl{
+    font-size:13px;
+    color:#333;
+    margin-bottom:8px;
+  }
+  .date-badge{
+    display:inline-block;
+    background:var(--red);
+    color:#fff;
+    font-weight:900;
+    font-size:14px;
+    padding:8px 20px;
+    border-radius:8px;
+  }
+
+  .tshirt-wrap .circle,
+  .cap-wrap .circle{
+    animation:pulseCircle 5.5s ease-in-out infinite;
+  }
+
+  @keyframes floatTshirt{
+    0%, 100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-10px) rotate(-2deg); }
+  }
+
+  @keyframes floatCap{
+    0%, 100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-8px) rotate(2deg); }
+  }
+
+  @keyframes pulseCircle{
+    0%, 100%{ transform: scale(1); opacity:1; }
+    50%{ transform: scale(1.05); opacity:.92; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .tshirt-wrap, .cap-wrap, .tshirt-wrap .circle, .cap-wrap .circle{
+      animation:none !important;
+    }
+  }
+
+  @media (max-width:380px){
+    .hero-badge{font-size:21px; padding:14px 6px;}
+    .subhead{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <img src="assets/logo.png" alt="myprint.uz" class="logo-img">
+    </div>
+    <div class="lang-badge" id="langBadge" role="button" tabindex="0">UZ</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-badge" id="heroBadge">АКЦИЯ МЕСЯЦА!</div>
+
+  <div class="subhead" id="subhead">ФУТБОЛКИ С ЛОГОТИПОМ</div>
+  <div class="gift-badge" id="giftBadge">+ КЕПКА В ПОДАРОК</div>
+
+  <div class="prompt-text" id="promptText">Ответьте на ниже поставленные вопросы:</div>
+
+  <!-- Quiz -->
+  <div class="quiz-wrap">
+    <div class="quiz-head">
+      <div class="q-text" id="qText">Как называется ваша компания?</div>
+      <div class="q-count" id="qCount">1/4</div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <!-- dynamic content injected by JS -->
+    </div>
+  </div>
+
+  <!-- Product showcase -->
+  <div class="showcase">
+    <img class="lines-bg" src="assets/bg_lines.png" alt="">
+    <img class="dots-top" src="assets/dots_top.png" alt="">
+    <div class="tshirt-wrap">
+      <div class="circle"></div>
+      <img src="assets/tshirt.png" alt="Футболка с логотипом myprint.uz">
+    </div>
+    <div class="cap-wrap">
+      <div class="circle"></div>
+      <img src="assets/cap.png" alt="Кепка с логотипом myprint.uz">
+    </div>
+    <img class="dots-bottom" src="assets/dots_bottom.png" alt="">
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="lbl" id="footerLbl">Акция действует:</div>
+    <div class="date-badge" id="dateBadge">1&ndash;31 июля</div>
+  </div>
+
+</div>
+
+<script>
+  const i18n = {
+    ru: {
+      heroBadge: "АКЦИЯ МЕСЯЦА!",
+      subhead: "ФУТБОЛКИ С ЛОГОТИПОМ",
+      giftBadge: "+ КЕПКА В ПОДАРОК",
+      promptText: "Ответьте на ниже поставленные вопросы:",
+      footerLbl: "Акция действует:",
+      dateBadge: "1&ndash;31 июля",
+      langToggle: "UZ",
+      next: "Далее",
+      back: "Назад",
+      submit: "Отправить",
+      fillField: "Заполните поле",
+      minQty: (n) => `Минимум ${n} шт.`,
+      chooseOption: "Выберите вариант",
+      successTitle: "Заявка отправлена",
+      thanks: "Спасибо!",
+      thanksText: "Мы получили вашу заявку и свяжемся с вами в ближайшее время, чтобы уточнить детали заказа.",
+      sendingTitle: "Отправляем заявку",
+      sendingText: "Пожалуйста, подождите пару секунд...",
+      errorTitle: "Не удалось отправить",
+      errorText: "Проверьте подключение к интернету и попробуйте ещё раз.",
+      retry: "Повторить отправку",
+      qLabels: ["Компания", "Кол-во футболок", "Логотип готов", "Телефон/Telegram"],
+      questions: [
+        { text: "Как называется ваша компания?", type: "text", placeholder: "Введите название компании" },
+        { text: "Сколько футболок нужно? (не менее 100)", type: "number", placeholder: "Например, 150", min: 100 },
+        { text: "Готов логотип?", type: "choice", options: ["Да", "Нет", "Нужна помощь"] },
+        { text: "Номер телефона/Telegram?", type: "text", placeholder: "+998 90 123 45 67 или @username" }
+      ]
+    },
+    uz: {
+      heroBadge: "OYLIK AKSIYA!",
+      subhead: "LOGOTIPLI FUTBOLKALAR",
+      giftBadge: "+ SOVG'A: KEPKA",
+      promptText: "Quyidagi savollarga javob bering:",
+      footerLbl: "Aksiya amal qiladi:",
+      dateBadge: "1&ndash;31 iyul",
+      langToggle: "RU",
+      next: "Keyingi",
+      back: "Orqaga",
+      submit: "Yuborish",
+      fillField: "Maydonni to'ldiring",
+      minQty: (n) => `Kamida ${n} dona`,
+      chooseOption: "Variantni tanlang",
+      successTitle: "Ariza yuborildi",
+      thanks: "Rahmat!",
+      thanksText: "Biz arizangizni oldik va buyurtma tafsilotlarini aniqlashtirish uchun tez orada siz bilan bog'lanamiz.",
+      sendingTitle: "Ariza yuborilmoqda",
+      sendingText: "Iltimos, bir necha soniya kuting...",
+      errorTitle: "Yuborib bo'lmadi",
+      errorText: "Internet aloqasini tekshiring va qayta urinib ko'ring.",
+      retry: "Qayta yuborish",
+      qLabels: ["Kompaniya", "Futbolkalar soni", "Logotip tayyor", "Telefon/Telegram"],
+      questions: [
+        { text: "Kompaniyangiz nomi nima?", type: "text", placeholder: "Kompaniya nomini kiriting" },
+        { text: "Nechta futbolka kerak? (kamida 100 dona)", type: "number", placeholder: "Masalan, 150", min: 100 },
+        { text: "Logotip tayyormi?", type: "choice", options: ["Ha", "Yo'q", "Yordam kerak"] },
+        { text: "Telefon raqami/Telegram?", type: "text", placeholder: "+998 90 123 45 67 yoki @username" }
+      ]
+    }
+  };
+
+  let lang = "ru";
+  let current = 0;
+  const answers = [];
+
+  // ==== Telegram delivery config ====
+  const TELEGRAM_BOT_TOKEN = "8872289356:AAELsrKpJFmTJ1FpLaTDfzZHBJKF1cYoel0";
+  const TELEGRAM_CHAT_ID = "-1004357303026";
+
+  const qText = document.getElementById('qText');
+  const qCount = document.getElementById('qCount');
+  const quizBody = document.getElementById('quizBody');
+  const langBadge = document.getElementById('langBadge');
+
+  function t() {
+    return i18n[lang];
+  }
+
+  function applyStaticText() {
+    const dict = t();
+    document.getElementById('heroBadge').textContent = dict.heroBadge;
+    document.getElementById('subhead').textContent = dict.subhead;
+    document.getElementById('giftBadge').textContent = dict.giftBadge;
+    document.getElementById('promptText').textContent = dict.promptText;
+    document.getElementById('footerLbl').textContent = dict.footerLbl;
+    document.getElementById('dateBadge').innerHTML = dict.dateBadge;
+    langBadge.textContent = dict.langToggle;
+    document.documentElement.lang = lang;
+  }
+
+  function toggleLang() {
+    lang = (lang === "ru") ? "uz" : "ru";
+    applyStaticText();
+    render();
+  }
+
+  langBadge.addEventListener('click', toggleLang);
+  langBadge.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLang(); }
+  });
+
+  function render() {
+    const dict = t();
+    const questions = dict.questions;
+
+    if (current >= questions.length) {
+      renderSuccess();
+      return;
+    }
+
+    const q = questions[current];
+    qText.textContent = q.text;
+    qCount.textContent = (current + 1) + "/" + questions.length;
+
+    let inner = "";
+
+    if (q.type === "text") {
+      const val = answers[current] || "";
+      inner += `<input type="text" id="answerInput" placeholder="${q.placeholder}" value="${val.replace(/"/g,'&quot;')}">`;
+    } else if (q.type === "number") {
+      const val = answers[current] || "";
+      inner += `<input type="number" id="answerInput" placeholder="${q.placeholder}" min="${q.min}" value="${val}">`;
+    } else if (q.type === "choice") {
+      inner += `<div class="choice-row" id="choiceRow">`;
+      q.options.forEach((opt, i) => {
+        const active = answers[current] === opt ? "active" : "";
+        inner += `<button type="button" class="choice-btn ${active}" data-opt="${opt}">${opt}</button>`;
+      });
+      inner += `</div>`;
+    }
+
+    inner += `
+      <div class="quiz-actions">
+        <div class="err-msg" id="errMsg"></div>
+        ${current > 0 ? `<button type="button" class="btn btn-back" id="backBtn">${dict.back}</button>` : ''}
+        <button type="button" class="btn btn-primary" id="nextBtn">${current === questions.length - 1 ? dict.submit : dict.next}</button>
+      </div>
+    `;
+
+    quizBody.innerHTML = inner;
+
+    if (q.type === "choice") {
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          answers[current] = btn.dataset.opt;
+          document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    } else {
+      const input = document.getElementById('answerInput');
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleNext();
+      });
+      setTimeout(() => input.focus(), 50);
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', handleNext);
+    if (current > 0) {
+      document.getElementById('backBtn').addEventListener('click', () => {
+        current--;
+        render();
+      });
+    }
+  }
+
+  function handleNext() {
+    const dict = t();
+    const q = dict.questions[current];
+    const errMsg = document.getElementById('errMsg');
+    errMsg.textContent = "";
+
+    if (q.type === "text") {
+      const val = document.getElementById('answerInput').value.trim();
+      if (!val) { errMsg.textContent = dict.fillField; return; }
+      answers[current] = val;
+    } else if (q.type === "number") {
+      const val = document.getElementById('answerInput').value.trim();
+      if (!val) { errMsg.textContent = dict.fillField; return; }
+      if (Number(val) < q.min) { errMsg.textContent = dict.minQty(q.min); return; }
+      answers[current] = val;
+    } else if (q.type === "choice") {
+      if (!answers[current]) { errMsg.textContent = dict.chooseOption; return; }
+    }
+
+    current++;
+    if (current >= dict.questions.length) {
+      submitToTelegram();
+    } else {
+      render();
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function buildTelegramMessage() {
+    const dict = t();
+    const lines = ["🆕 Новая заявка — myprint.uz (акция месяца)", ""];
+    dict.qLabels.forEach((label, i) => {
+      lines.push(`${label}: ${answers[i] ?? "-"}`);
+    });
+    lines.push("", `Язык анкеты: ${lang === "ru" ? "Русский" : "O'zbekcha"}`);
+    return lines.join("\n");
+  }
+
+  function renderSending() {
+    const dict = t();
+    qText.textContent = dict.sendingTitle;
+    qCount.textContent = dict.questions.length + "/" + dict.questions.length;
+    quizBody.innerHTML = `
+      <div class="success">
+        <div class="spinner"></div>
+        <h3>${dict.sendingTitle}</h3>
+        <p>${dict.sendingText}</p>
+      </div>
+    `;
+  }
+
+  function renderError() {
+    const dict = t();
+    qText.textContent = dict.errorTitle;
+    quizBody.innerHTML = `
+      <div class="success">
+        <div class="check err">&#33;</div>
+        <h3>${dict.errorTitle}</h3>
+        <p>${dict.errorText}</p>
+        <div class="quiz-actions" style="margin-top:16px;">
+          <button type="button" class="btn btn-primary" id="retryBtn">${dict.retry}</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('retryBtn').addEventListener('click', submitToTelegram);
+  }
+
+  async function submitToTelegram() {
+    renderSending();
+    const text = buildTelegramMessage();
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text
+        })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.description || "Telegram API error");
+      renderSuccess();
+    } catch (err) {
+      console.error("Telegram send failed:", err);
+      renderError();
+    }
+  }
+
+  function renderSuccess() {
+    const dict = t();
+    qText.textContent = dict.successTitle;
+    qCount.textContent = dict.questions.length + "/" + dict.questions.length;
+    quizBody.innerHTML = `
+      <div class="success">
+        <div class="check">&#10003;</div>
+        <h3>${dict.thanks}</h3>
+        <p>${dict.thanksText}</p>
+      </div>
+    `;
+  }
+
+  applyStaticText();
+  render();
+</script>
+
+</body>
+</html>
